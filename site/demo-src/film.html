@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Demo films for althor.org. Rendered frame by frame by film.mjs (window.frame(i)), 1280x720 @30fps.
+     Every number comes from engine/data/demo.json (local Hardhat run of the four desks). -->
+<style>
+@font-face{font-family:Halant;src:url(/_cdn/cdn.prod.website-files.com/6af4219a92b3ab83783bb176/6af422afcfdeec80e70f1257_Halant-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Geist;src:url(/_cdn/cdn.prod.website-files.com/6af4219a92b3ab83783bb176/6af423370ed533b4cf001691_Geist-Regular.ttf);font-weight:400}
+@font-face{font-family:Geist;src:url(/_cdn/cdn.prod.website-files.com/6af4219a92b3ab83783bb176/6af423371a1463665405dbd7_Geist-Medium.ttf);font-weight:500}
+@font-face{font-family:Caslon;src:url(/_cdn/fonts/6af488d4b5d722283072600d-LibreCaslonText-Italic.ttf);font-style:italic}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#efefef;font-family:Geist,Arial,sans-serif;color:#0a0a0a}
+.frame{position:absolute;inset:0;padding:40px 56px}
+.grid{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(#0000 0,#0000 0) ;}
+.vline{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed rgba(0,0,0,.14)}
+.hline{position:absolute;left:0;right:0;height:0;border-top:1px dashed rgba(0,0,0,.14)}
+.top{display:flex;align-items:center;justify-content:space-between;height:44px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font-family:Halant;font-size:26px}
+.brand img{width:30px;height:30px}
+.desk{margin-left:14px;font-family:Geist;font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border:1px dashed rgba(0,0,0,.25);border-radius:99px;padding:6px 12px;background:#f7f7f7}
+.clock{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;background:#151619;color:#fff;border-radius:99px;padding:9px 16px}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff3700}
+.dot.closed{background:#8a8a8a}
+.body{position:absolute;left:56px;right:56px;top:112px;bottom:76px;display:grid;grid-template-columns:420px 1fr;gap:28px}
+.steps{display:flex;flex-direction:column;gap:10px}
+.st{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:14px;background:#f7f7f7;border:1px solid rgba(0,0,0,.06);transition:none}
+.st .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:Halant;font-size:17px;border:1px dashed rgba(0,0,0,.3);flex:none}
+.st .t{font-family:Halant;font-size:21px;line-height:1.1}
+.st .w{font-size:12px;color:#666;margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
+.st.on{background:#151619;color:#fff;border-color:#151619}
+.st.on .n{border-color:#ff3700;color:#ff3700}
+.st.on .w{color:#a5a5a5}
+.st.done .n{background:#ff3700;border:0;color:#fff;font-size:0;position:relative}
+.st.done .n::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.card{position:relative;border-radius:22px;background:#f7f7f7;border:1px solid rgba(0,0,0,.06);padding:34px 38px;display:flex;flex-direction:column;overflow:hidden}
+.lab{font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#666}
+.fig{font-family:Halant;font-size:92px;line-height:1;margin-top:14px;letter-spacing:-.03em}
+.fig em{font-family:Caslon;font-style:italic;font-weight:400;font-size:.8em}
+.sub{font-size:19px;color:#4f4f4f;margin-top:8px}
+.flow{margin-top:30px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px}
+.party{border:1px dashed rgba(0,0,0,.28);border-radius:99px;padding:10px 18px;font-weight:500;font-size:16px;background:#fff;white-space:nowrap}
+.party.hot{border:1px solid #ff3700;color:#ff3700}
+.track{position:relative;height:40px}
+.track .line{position:absolute;left:0;right:0;top:19px;border-top:2px dashed rgba(0,0,0,.25)}
+.track .fill{position:absolute;left:0;top:18px;height:4px;background:#ff3700;border-radius:2px}
+.track .pk{position:absolute;top:0;transform:translateX(-50%);background:#ff3700;color:#fff;font-weight:500;font-size:14px;border-radius:99px;padding:5px 12px;white-space:nowrap}
+.txt{margin-top:auto;font-size:19px;line-height:1.45;color:#151619;min-height:84px;border-top:1px dashed rgba(0,0,0,.15);padding-top:18px}
+.foot{position:absolute;left:56px;right:56px;bottom:30px;display:flex;align-items:center;gap:18px;font-size:12px;color:#666;letter-spacing:.04em;text-transform:uppercase}
+.bar{flex:1;height:4px;background:rgba(0,0,0,.08);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ff3700}
+.fade{opacity:var(--a,1);transform:translateY(calc((1 - var(--a,1)) * 14px))}
+</style></head>
+<body>
+<div class="vline" style="left:28px"></div><div class="vline" style="right:28px"></div><div class="hline" style="top:96px"></div><div class="hline" style="bottom:60px"></div>
+<div class="frame">
+  <div class="top"><div class="brand"><img src="/assets/brand/althor-coin-64.png" alt="">Althor<span class="desk" id="desk"></span></div>
+    <div class="clock"><span class="dot" id="mk"></span><span id="clock"></span></div></div>
+</div>
+<div class="body"><div class="steps" id="steps"></div>
+  <div class="card"><div class="fade" id="fa"><div class="lab" id="lab"></div><div class="fig" id="fig"></div><div class="sub" id="sub"></div></div>
+    <div class="flow fade" id="flow"><div class="party" id="from"></div><div class="track"><div class="line"></div><div class="fill" id="fill"></div><div class="pk" id="pk"></div></div><div class="party" id="to"></div></div>
+    <div class="txt" id="txt"></div></div></div>
+<div class="foot"><span>Engine demo run · local Hardhat chain</span><div class="bar"><i id="bar"></i></div><span id="cnt"></span></div>
+<script>
+const D = {
+ weekend: { name: "Weekend Swap", steps: [
+  { t: "NYSE closed", w: "Saturday", clock: "Sat 10:00 ET", open: false, lab: "NVDA perp mark", fig: "$180", sub: "The price while the exchange sleeps.", from: "Perp market", to: "Mark oracle", pk: "$180",
+    txt: "Saturday: NYSE is closed. The NVDA perp mark is $180." },
+  { t: "Sell on Saturday", w: "Trade + margin", clock: "Sat 10:02 ET", open: false, lab: "Sold at", fig: "$179.46", sub: "50 sNVDA at the mark minus 0.30 %.", from: "Holder", to: "Buyer", pk: "50 sNVDA",
+    txt: "A holder sells 50 sNVDA now at $179.46. Both sides lock $360 correction margin (alpha 50 %, collar 8 %)." },
+  { t: "Opening print", w: "Monday 9:30", clock: "Mon 09:30 ET", open: true, lab: "NVDA opens at", fig: "$171", sub: "−5 % from the weekend mark.", from: "Bonded reporter", to: "Print oracle", pk: "print + bond",
+    txt: "Monday: the opening print is $171 (−5 %). A bonded reporter posts it; anyone can challenge it for 30 minutes." },
+  { t: "Settled", w: "Correction paid", clock: "Mon 10:00 ET", open: true, lab: "Seller pays buyer", fig: "$225", sub: "50 % of the 5 % gap. $135 of margin comes back.", from: "Seller", to: "Buyer", pk: "$225",
+    txt: "Settled: the seller pays the buyer $225. The shares delivered on Saturday never move again." } ] },
+ recall: { name: "Recall Relay", steps: [
+  { t: "Borrow to short", w: "Loan opens", clock: "Tue 10:00 ET", open: true, lab: "Borrowed", fig: "20 <em>sNVDA</em>", sub: "At 4 % a year, $5,400 USDG posted (150 %).", from: "Lender", to: "Short seller", pk: "20 sNVDA",
+    txt: "A short seller borrows 20 sNVDA at 4 % a year and posts $5,400 USDG as collateral." },
+  { t: "Lender recalls", w: "Auction starts", clock: "Wed 11:00 ET", open: true, lab: "Bid cap", fig: "7.00 %", sub: "No forced buy-in. An auction runs to the close.", from: "Lender", to: "Recall Relay", pk: "recall",
+    txt: "The lender recalls. Instead of a forced buy-in, an auction runs to the next session close. Bids must be at most 7.00 %." },
+  { t: "Standby bids", w: "Best rate", clock: "Wed 14:00 ET", open: true, lab: "Standby bid", fig: "5.20 %", sub: "A standby lender takes the loan over.", from: "Standby lender", to: "Recall Relay", pk: "bid 5.20 %",
+    txt: "A standby lender bids 5.20 %." },
+  { t: "Handover", w: "Closing bell", clock: "Wed 16:00 ET", open: false, lab: "Done in", fig: "1 <em>tx</em>", sub: "The loan moves. The short stays open.", from: "Standby lender", to: "Old lender", pk: "20 sNVDA",
+    txt: "In one transaction the old lender gets 20 sNVDA back and the loan moves to the standby lender at 5.20 %." } ] },
+ freeze: { name: "Freeze Lending", steps: [
+  { t: "Borrow", w: "Loan opens", clock: "Fri 15:00 ET", open: true, lab: "Borrowed", fig: "$12,600", sub: "Against 100 sNVDA ($18,000), 70 %.", from: "Lender", to: "Borrower", pk: "$12,600 USDG",
+    txt: "A borrower posts 100 sNVDA ($18,000) and borrows $12,600 USDG." },
+  { t: "Freeze, not dump", w: "2 a.m. Saturday", clock: "Sat 02:00 ET", open: false, lab: "Perp mark falls to", fig: "$155", sub: "Health under 1. The loan freezes and a hedge opens.", from: "Freeze vault", to: "Perp", pk: "short hedge",
+    txt: "Saturday 2 a.m.: the mark falls to $155. No dump: the position freezes and a short perp hedge opens at $155." },
+  { t: "Sell after the open", w: "Dutch auction", clock: "Mon 09:45 ET", open: true, lab: "Collateral sold for", fig: "$14,454", sub: "Floor: mark − 1 %. The hedge earns $900.", from: "Auction", to: "Buyer", pk: "100 sNVDA",
+    txt: "Monday it opens at $146. At open + 15 min a Dutch auction sells the collateral for $14,454, and the hedge earns $900." },
+  { t: "Everyone paid", w: "Bad debt", clock: "Mon 10:00 ET", open: true, lab: "Bad debt", fig: "$0", sub: "Borrower gets $2,107.73 back.", from: "Freeze vault", to: "Lender", pk: "$13,246.28",
+    txt: "The lender recovers $13,246.28 (debt + 5 % penalty). The borrower gets $2,107.73 back. Bad debt: $0." } ] },
+ lien: { name: "Lien Margin", steps: [
+  { t: "Lock shares", w: "Robinhood Chain", clock: "Tue 11:00 ET", open: true, lab: "Locked in LienBox", fig: "20 <em>sNVDA</em>", sub: "$3,600. The shares never leave.", from: "Holder", to: "LienBox", pk: "20 sNVDA",
+    txt: "On Robinhood Chain a holder locks 20 sNVDA ($3,600) in LienBox. The shares never leave." },
+  { t: "Get credit", w: "After 1-hour dispute", clock: "Tue 12:00 ET", open: true, lab: "Credit", fig: "$2,700", sub: "25 % haircut on the locked shares.", from: "Bonded relayer", to: "Margin engine", pk: "lock report",
+    txt: "A bonded relayer reports the lock; after the 1-hour dispute window the engine grants $2,700 credit." },
+  { t: "Hedge", w: "Perp short", clock: "Tue 12:05 ET", open: true, lab: "Short", fig: "300 <em>HYPE</em>", sub: "$12,000 of HYPE perp, without selling a share.", from: "Holder", to: "Margin engine", pk: "short $12,000",
+    txt: "The holder shorts 300 HYPE ($12,000) as a hedge, without selling a single share." },
+  { t: "Liquidation", w: "HYPE +18 %", clock: "Wed 03:00 ET", open: false, lab: "HYPE jumps", fig: "+18 %", sub: "Equity under maintenance. The position closes.", from: "Liquidator", to: "Margin engine", pk: "$2,160",
+    txt: "HYPE jumps 18 %. The liquidator covers the $2,160 deficit and receives a seize claim for 12.60 sNVDA." },
+  { t: "Seize, return rest", w: "After dispute", clock: "Wed 04:00 ET", open: false, lab: "Split", fig: "12.60 <em>/ 7.40</em>", sub: "sNVDA to the liquidator / back to the holder.", from: "LienBox", to: "Liquidator", pk: "12.60 sNVDA",
+    txt: "After the dispute window LienBox hands 12.60 sNVDA to the liquidator and returns 7.40 to the holder." } ] },
+};
+const v = new URLSearchParams(location.search).get("v") || "weekend";
+const F = D[v], STEP = 180, INTRO = 0;   // 6 s per step at 30 fps
+window.LEN = F.steps.length * STEP + 30;
+const $ = (id) => document.getElementById(id);
+$("desk").textContent = F.name;
+$("steps").innerHTML = F.steps.map((s, i) => `<div class="st" id="s${i}"><div class="n">${i + 1}</div><div><div class="t">${s.t}</div><div class="w">${s.w}</div></div></div>`).join("");
+const ease = (x) => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+window.frame = (i) => {
+  const k = Math.min(F.steps.length - 1, Math.floor(i / STEP)), j = i - k * STEP, s = F.steps[k];
+  F.steps.forEach((_, n) => { const el = $("s" + n); el.className = "st" + (n === k ? " on" : n < k ? " done" : ""); el.querySelector(".n").textContent = n + 1; });
+  $("clock").textContent = s.clock + (s.open ? " · NYSE open" : " · NYSE closed"); $("mk").className = "dot" + (s.open ? "" : " closed");
+  $("lab").textContent = s.lab; $("fig").innerHTML = s.fig; $("sub").textContent = s.sub;
+  $("from").textContent = s.from; $("to").textContent = s.to; $("pk").textContent = s.pk;
+  $("fa").style.setProperty("--a", ease(j / 14)); $("flow").style.setProperty("--a", ease((j - 10) / 14));
+  const p = ease((j - 24) / 60); $("fill").style.width = (p * 100) + "%"; $("pk").style.left = (8 + p * 84) + "%";
+  $("to").className = "party" + (p >= 1 ? " hot" : "");
+  const n = Math.floor(s.txt.length * Math.min(1, Math.max(0, (j - 20) / 70))); $("txt").textContent = s.txt.slice(0, n);
+  $("bar").style.width = (Math.min(1, i / (window.LEN - 30)) * 100) + "%"; $("cnt").textContent = `Step ${k + 1} of ${F.steps.length}`;
+};
+document.fonts.ready.then(() => { window.frame(0); window.READY = true; });
+</script></body></html>

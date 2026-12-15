@@ -1,0 +1,58 @@
+{
+  "addr": {
+    "TSLA": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+    "USDG": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+    "MarkOracle": "0xD002706cf61a77a63a82D425766D1f148eC504c5",
+    "FreezeMarkOracle": "0x348b0526bC6FdDe94e732619bd6e35973114e4b4",
+    "NyseCalendar": "0x42A227a16D989C31695017e94323839F2C10688A",
+    "OpeningPrintOracle": "0x70Bc99494E9C8dc3289f16C6C90e640AC5fE38dF",
+    "WeekendSwap": "0x53A64319c3eD7EE59e227a432A1964D510964Ca9",
+    "RecallRelay": "0x650aD93A23E4f126D8E478795feF1BFB0Ed65016",
+    "FreezeLending": "0xFBCb43Bc136DA4Fa2f114455049b9c6A64576117",
+    "MockPerp": "0x471E6467dB7006AC677efCa2c27dA3c553327739",
+    "FreezeVault": "0xf14917886E2773e730363871E9cAfc4209C3F133",
+    "RobinhoodInbox": "0x81bcEA7FA6E67aEd9Caf14675A2ce3748Fa48E06",
+    "ElysiumInbox": "0x713A6113B230F0A41d592680C25153FdB342F0Ba",
+    "LienBox": "0x45584F56069785E9Ce0FE2cE5ebFF3cF92c27760",
+    "HYPEPERP": "0xBe399E40F3e708748974e749b7096b52B35d797d",
+    "MarginEngine": "0x7702A351b733f620896AcB0A61dF4515f406161b"
+  },
+  "done": {
+    "calendar": "0x3761667b68d49b4e46e00ba23bbfa75ff7940b21cb99e10939bc3132560f71d1",
+    "menu": "0xb5cbbd5ae733dbe8e38f6d7db770e17b8f630fcdd21a65026d2f5f3039c9926d",
+    "menu2": "0x25af593c2cc4f2652c5f0e805fcf51c9ead7758dafead547f2362162ce84c32d",
+    "printBond10": true
+  },
+  "txs": {
+    "MarkOracle": "0xe36d141b6ea4dd78fb38cfa0cd82095b45f256ef0f28df06c7752d1692c8ed2c",
+    "FreezeMarkOracle": "0x5c6642e61f99c2b4ef93f95ed28308263f0921979f2ed5a8e097c016be619e7f",
+    "NyseCalendar": "0x782d5207a9480616cb51792bdda54fe41fb63b0c2834ac7dcc89df2313a2d421",
+    "OpeningPrintOracle": "0xceaa302fd1a5204a5f4690d44b10d586edd695e8ae7eb234d75a7c04b958ce30",
+    "WeekendSwap": "0x0be6e8b7dac81b457f3967e5d142fc117091f862bb956605e052669dc33dc257",
+    "RecallRelay": "0x9bda51cf5d8f39aa1f918cdeebe432370a680f7ebe6c74d30bdafeb3e6080a98",
+    "FreezeLending": "0xd4f73c1643e1ccb0d48775dffa247f59424752480de26dac55e139502faddbbf",
+    "MockPerp": "0x3ca9efd14415157431fbd837b0e51c49087ebfa11f52cf3053165199ff94ecac",
+    "FreezeVault": "0x5db413fc910b267aed85a4e5ee74f7eba0ef20e67c2970a0dd8610e84680b389",
+    "RobinhoodInbox": "0x9e77bebde5b6afe3e71cb9742501d3b2c3e511f4117125f3715b07afb256048a",
+    "ElysiumInbox": "0x711f53a8feed1660aa8c5c64120fc938628d5be91ffc8f2ab8ebfe008012f1fe",
+    "LienBox": "0xe60e4fe38c113c86fa3e90da1cab04fa997a7ad01a8aa450a36b9df8340dc775",
+    "HYPEPERP": "0x1276ae93ec3ba29c64bc790ed973a507ede5aaa43231eca7cc70b8afff0ab629",
+    "MarginEngine": "0xc57f8d8ebb2e7404466446c47ca49b553b21e6864cc86e3dae05fcfea99a73b5"
+  },
+  "chain": {
+    "name": "Robinhood Chain",
+    "chainId": 4663,
+    "explorer": "https://robinhoodchain.blockscout.com"
+  },
+  "deployer": "0x93E1df65Ae06951f07361Cc04F5FA0f3700F1E20",
+  "calendar": {
+    "sessions": 60,
+    "from": "2026-12-15",
+    "to": "2027-03-12"
+  },
+  "updated": "2026-12-15T06:17:42.784Z",
+  "superseded": {
+    "OpeningPrintOracle": "0x7517a12EdD02d9F31FCCE220290166127E4d11c4",
+    "WeekendSwap": "0x12819d5AadBF593b00C4ad3Cbe52b843DfEE5355"
+  }
+}

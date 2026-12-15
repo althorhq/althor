@@ -1,0 +1,18 @@
+node_modules/
+engine/artifacts/
+engine/cache/
+engine/data/mark-bot.log
+studio/node_modules/
+studio/data/
+site/_verify.json
+site/demo-src/_tmp-*/
+# paid Webflow template (markup, CSS, JS, fonts): kept local, never published
+site/template.html
+site/_cdn/
+site/index.html
+.DS_Store
+brand/renders/*.png
+brand/site-renders/*.png
+# testnet run scripts from before the mainnet deployment
+engine/scripts/testnet.cjs
+engine/scripts/testnet-accel.cjs
