@@ -262,6 +262,14 @@ chip = BeautifulSoup('<div class="ca soon" id="caChip" title="Contract address">
   '<button type="button" class="ca-copy" hidden aria-label="Copy the contract address"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>'
   '<a class="ca-buy" hidden target="_blank" rel="noopener">Buy</a></div>', "html.parser")
 acts.insert(0, chip)
+# socials: GitHub live; X stays a dimmed "soon" mark until X_URL is set
+X_URL = ""   # e.g. "https://x.com/althorhq"
+GH = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>'
+XI = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z"/></svg>'
+xpart = (f'<a class="soc-a" href="{X_URL}" target="_blank" rel="noopener" aria-label="Althor on X">{XI}</a>' if X_URL
+         else f'<span class="soc-a soon" title="X coming soon" aria-label="X coming soon">{XI}</span>')
+soc = BeautifulSoup(f'<div class="soc"><a class="soc-a" href="https://github.com/althorhq" target="_blank" rel="noopener" aria-label="Althor on GitHub">{GH}</a>{xpart}</div>', "html.parser")
+acts.insert(0, soc)
 burn = BeautifulSoup('<section class="section" id="burns" hidden><div class="container"><div class="burns-head"><div class="section-badge">Burned</div>'
   '<div class="burns-stats"><div><div class="heading-style-h2" id="bnTotal">0</div><div class="text-label-s">tokens burned</div></div>'
   '<div><div class="heading-style-h2" id="bnPct">0%</div><div class="text-label-s">of supply</div></div></div></div><ul class="bn-list" id="bnList"></ul></div></section>', "html.parser")
@@ -319,6 +327,12 @@ style = s.new_tag("style"); style.string = (
   ".logo-ticker{font-family:inherit;font-weight:600;font-size:1.35rem;letter-spacing:.04em;color:#8a8a8a;line-height:1;"
   "display:flex;align-items:center;justify-content:center;height:100%;width:100%}"
   ".w-webflow-badge{display:none!important}"
+  ".soc{display:flex;gap:.35rem}"
+  ".soc-a{display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;border:1px dashed var(--_theme-colors---border--default);background:var(--_theme-colors---surface--base);color:#0a0a0a;transition:color .2s,border-color .2s}"
+  "a.soc-a:hover{color:#ff3700;border-color:#ff3700}"
+  "a.soc-a:focus-visible{outline:2px solid #ff3700;outline-offset:2px}"
+  ".soc-a.soon{opacity:.35;cursor:default}"
+  "@media (max-width:991px){.soc{display:none}}"
   ".navbar-actions{display:flex;align-items:center;gap:.6rem}"
   ".ca{display:inline-flex;align-items:center;gap:.5rem;height:2.6rem;padding:0 .45rem 0 .9rem;border:1px dashed var(--_theme-colors---border--default);border-radius:999px;background:var(--_theme-colors---surface--base);font-size:.85rem;white-space:nowrap}"
   ".ca.soon{padding-right:.9rem}"
