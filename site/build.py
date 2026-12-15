@@ -270,12 +270,13 @@ xpart = (f'<a class="soc-a" href="{X_URL}" target="_blank" rel="noopener" aria-l
          else f'<span class="soc-a soon" title="X coming soon" aria-label="X coming soon">{XI}</span>')
 soc = BeautifulSoup(f'<div class="soc"><a class="soc-a" href="https://github.com/althorhq" target="_blank" rel="noopener" aria-label="Althor on GitHub">{GH}</a>{xpart}</div>', "html.parser")
 acts.insert(0, soc)
-burn = BeautifulSoup('<section class="section" id="burns" hidden><div class="container"><div class="burns-head"><div class="section-badge">Burned</div>'
+burn = BeautifulSoup('<section class="section" id="burns" hidden><div class="container"><div class="burns-head"><div><div class="section-badge">Burned</div><h2 class="heading-style-h2" style="margin-top:1rem">Burned, on chain.</h2></div>'
   '<div class="burns-stats"><div><div class="heading-style-h2" id="bnTotal">0</div><div class="text-label-s">tokens burned</div></div>'
   '<div><div class="heading-style-h2" id="bnPct">0%</div><div class="text-label-s">of supply</div></div></div></div><ul class="bn-list" id="bnList"></ul></div></section>', "html.parser")
 s.find(id="stocks").insert_after(burn)
 cajs = s.new_tag("script", attrs={"src": "/assets/ca.js", "defer": ""}); s.body.append(cajs)
 
+# (see the end of the file for the header menu and in-page link fixes)
 # links: pages that do not exist -> anchors
 M = {"/": "#header", "/#header": "#header", "/about": "#about", "/case-studies": "#case-studies", "/blog": "#faqs", "/contact": "#services"}
 for a in s.find_all("a", href=True):
@@ -316,6 +317,26 @@ for img in s.find_all("img", src=lambda x: x and "althor-logo" in x):
 for ln in s.find_all("link", href=lambda x: x and "althor-webclip" in x):
     sz = ln.get("sizes", "")
     ln["href"] = "/assets/brand/" + ("althor-coin-32.png" if sz == "32x32" else "althor-coin-64.png" if sz == "48x48" else "althor-coin-512.png")
+
+# ---- header menu: Engine, Demos, Stocks, FAQ (footer keeps Home/Engine/Backtest/FAQ/Stocks)
+hm = s.select("#navbar-menu a.nav-link")
+for a_, (txt, href) in zip(hm, [("Engine", "#about"), ("Demos", "#demos"), ("Stocks", "#stocks"), ("FAQ", "#faqs")]):
+    for d in a_.find_all(string=True):
+        if d.strip(): d.replace_with(txt)
+    a_["href"] = href
+    if "w--current" in a_.get("class", []): a_["class"].remove("w--current")
+# ---- backtest cards open the real data instead of linking to themselves
+for a_ in s.select("#case-studies a[href]"):
+    a_["href"] = "https://github.com/althorhq/althor/blob/main/engine/data/backtest.json"; a_["target"] = "_blank"; a_["rel"] = "noopener"
+# ---- in-page links close the mobile menu and scroll (the template's interaction expects page links and swallows anchors)
+fix = s.new_tag("script"); fix.string = """
+(function(){var menu=document.getElementById('navbar-menu'),btn=document.querySelector('.navbar-menu-button');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1),t=id&&document.getElementById(id);if(!t)return;
+e.preventDefault();e.stopImmediatePropagation();if(menu&&menu.classList.contains('is-open')&&btn)btn.click();
+setTimeout(function(){var y=t.getBoundingClientRect().top+window.pageYOffset-(id==='header'?0:70);window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});history.replaceState(null,'','#'+id);},menu&&menu.classList.contains('is-open')?250:0);},true);
+var kill=function(){document.querySelectorAll('.w-webflow-badge').forEach(function(b){b.remove();});};kill();setTimeout(kill,1500);setTimeout(kill,4000);})();"""
+s.body.append(fix)
+
 # head
 s.title.string = "Althor — settlement desks for tokenized stocks"
 for m in s.find_all("meta"):
@@ -349,7 +370,8 @@ style = s.new_tag("style"); style.string = (
   ".burns-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:1.5rem}"
   ".burns-stats{display:flex;gap:3rem}"
   ".bn-list{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}"
-  ".bn-list a{display:grid;grid-template-columns:1fr auto auto;gap:1.5rem;padding:1rem 1.2rem;border-radius:var(--_radius---radius--medium);background:var(--_theme-colors---surface--base);text-decoration:none;color:inherit}"
+  ".bn-list a{display:grid;grid-template-columns:1fr auto auto;gap:1.5rem;padding:1rem 1.2rem;border-radius:var(--_radius---radius--medium);background:#f7f7f7;border:1px solid rgba(0,0,0,.08);text-decoration:none;color:inherit}"
+  "@media (max-width:767px){.bn-list a{grid-template-columns:1fr;gap:.3rem}.burns-stats{gap:1.5rem}}"
   ".bn-list a:hover{color:#ff3700}"
   ".bn-when{color:var(--_theme-colors---text--secondary);font-size:.85rem}"
   ".demo-bento{display:grid;grid-template-columns:320px 1fr;gap:var(--_spacing---layout-gap--2x-small)}"
